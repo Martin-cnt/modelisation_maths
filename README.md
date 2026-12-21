@@ -52,6 +52,3 @@ python projet.py
 - Seules les passes réussies sont comptées.
 - Dans un réseau de passes presque tout le monde passe à presque tout le monde, donc PageRank diffère peu du comptage simple.
 
-Usage d'une IA
-
-Un assistant IA m'a aidé à écrire le code et à proposer la structure du README. J'ai ensuite vérifié et modifié le code généré (lignes de P qui somment à 1, écart avec networkx, cohérence des résultats) et aussi lancé le code moi-meme. Et c'est moi qui ai rempli le README avec mes propres résultats et propres phrases.
