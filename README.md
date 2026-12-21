@@ -1,4 +1,5 @@
 # Contenu du dépot
+
 Ce dépôt contient deux parties séparées :
 - `TP/` : mes solutions aux TP1, TP2 et TP3.
 - `Projet/` : mon projet personnel (PageRank sur un réseau de passes de foot), lancé avec `projet.py`.
@@ -58,4 +59,8 @@ python projet.py
 - Retirer un joueur du graphe ne dit pas ce que l'équipe aurait vraiment fait sans lui.
 - Seules les passes réussies sont comptées.
 - Dans un réseau de passes presque tout le monde passe à presque tout le monde, donc PageRank diffère peu du comptage simple.
+
+## Usage d'une IA
+
+Un assistant IA m'a aidé pour le code et la structure du README. J'ai relu et modifié le code, vérifié les résultats et rempli le README moi-même.
 
