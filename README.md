@@ -1,8 +1,11 @@
+# Contenu du dépot
 Ce dépôt contient deux parties séparées :
 - `TP/` : mes solutions aux TP1, TP2 et TP3.
 - `Projet/` : mon projet personnel (PageRank sur un réseau de passes de foot), lancé avec `projet.py`.
 
-# PageRank sur un réseau de passes : l'équipe de France de football
+
+
+# Projet : PageRank sur un réseau de passes -> l'équipe de France de football
 
 ## La question
 
