@@ -1,8 +1,5 @@
 """PageRank sur un réseau de passes : le joueur le plus important est-il
 celui qui touche le plus de ballons ?
-
-Données : passes réussies de trois matchs de la France, Coupe du monde 2022
-(StatsBomb open data, voir telecharger_donnees.py).
 """
 import csv
 import os
@@ -13,7 +10,7 @@ import networkx as nx
 
 os.makedirs("resultats", exist_ok=True)
 
-# === Etape 1 : charger les passes et construire la matrice ===
+# Etape 1 : charger les passes et construire la matrice
 print("\nEtape 1 :\n")
 
 passes = []
@@ -67,7 +64,7 @@ print("passes émises   :", A.sum(axis=1).astype(int))
 print("passes reçues   :", A.sum(axis=0).astype(int))
 
 
-# === Etape 2 : matrice de transition ===
+# Etape 2 : matrice de transition
 print("\nEtape 2 :\n")
 
 
@@ -84,7 +81,7 @@ print("lignes qui somment à 1 :", int((np.isclose(sommes_lignes, 1)).sum()), "s
 print("lignes nulles (puits) :", [raccourcir(joueurs[i]) for i in range(n) if sommes_lignes[i] == 0])
 
 
-# === Etape 3 : PageRank à la main, puis networkx ===
+# Etape 3 : PageRank à la main, puis networkx
 print("\nEtape 3 :\n")
 
 
@@ -119,7 +116,7 @@ print(f"convergence en {iterations} itérations, somme = {rangs.sum():.10f}")
 print("écart maximal avec networkx :", np.abs(rangs - ref).max())
 
 
-# === Etape 4 : la question. PageRank contre nombre de passes reçues ===
+# Etape 4 : PageRank contre nombre de passes reçues 
 print("\nEtape 4 :\n")
 
 recues = A.sum(axis=0)
@@ -132,7 +129,7 @@ for i in rang_pagerank:
     place_rc = int(np.where(rang_recues == i)[0][0]) + 1
     print(f"{raccourcir(joueurs[i]):14s} {rangs[i]:9.4f} {place_pr:9d} {int(recues[i]):7d} {place_rc:13d}")
 
-# corrélation de rangs (Spearman, calculé à la main : corrélation des places)
+# corrélation de rangs 
 places_pr = np.argsort(np.argsort(-rangs))
 places_rc = np.argsort(np.argsort(-recues))
 print("corrélation entre les deux classements :", np.corrcoef(places_pr, places_rc)[0, 1])
@@ -158,8 +155,7 @@ plt.savefig("resultats/pagerank_contre_passes.png", dpi=120)
 plt.close()
 
 
-# Même question, mais en comptant les liens comme au TP2 (exercice 3.1) :
-# on ignore le nombre de passes, on garde seulement "i a passé au moins une fois à j"
+# En comptant les liens :
 A_binaire = (A > 0).astype(float)
 rangs_binaire, _ = pagerank(transition(A_binaire))
 liens_entrants = A_binaire.sum(axis=0)
@@ -177,7 +173,7 @@ for i in np.argsort(-ecart_relatif):
         print(f"  {raccourcir(joueurs[i]):14s} {ecart_relatif[i]:+.1%}")
 
 
-# === Etape 5 : influence de l'amortissement ===
+# Etape 5 : influence de l amortissement
 print("\nEtape 5 :\n")
 
 for d in [0.5, 0.85, 0.99]:
@@ -191,7 +187,7 @@ print("d = 1 (stationnaire) :", it_stat, "itérations, premier :", raccourcir(jo
 print("écart entre PageRank (0.85) et stationnaire :", np.abs(rangs - stationnaire).max())
 
 
-# === Etape 6 : retirer un joueur ===
+# Etape 6 : retirer un joueur 
 print("\nEtape 6 :\n")
 
 
@@ -210,13 +206,13 @@ for i in rang_pagerank[:3]:
     top_apres = [joueurs[gardes[k]] for k in np.argsort(-r2)[:3]]
     print("  top 3 avant :", [raccourcir(x) for x in top_avant])
     print("  top 3 après :", [raccourcir(x) for x in top_apres])
-    # qui gagne le plus, en relatif ?
+    # qui gagne le plus en % ?
     gains = {joueurs[gardes[k]]: r2[k] / ancien[joueurs[gardes[k]]] - 1 for k in range(len(gardes))}
     meilleur = max(gains, key=gains.get)
     print(f"  plus gros gain relatif : {raccourcir(meilleur)} ({gains[meilleur]:+.1%})")
 
 
-# === Etape 7 : entropie, la prévisibilité de chaque joueur ===
+# Etape 7 : entropie
 print("\nEtape 7 :\n")
 
 
@@ -237,12 +233,12 @@ for i in np.argsort(-emises):
     if emises[i] >= 15:  # en dessous, l'entropie ne veut rien dire
         print(f"{raccourcir(joueurs[i]):14s} {int(emises[i]):7d} {H[i]:9.3f} {np.log2(n - 1):13.3f}")
 
-# entropie conditionnelle de l'équipe, comme au TP2 : pondérée par la fréquence d'émission
+# entropie conditionnelle de l'équipe
 poids = emises / emises.sum()
 print("entropie de l'équipe :", (poids * H).sum(), "bits par passe | uniforme :", np.log2(n - 1))
 
 
-# === Etape 8 : trois matchs, deux équipes ===
+# Etape 8 : 3 matchs, 2 équipes
 print("\nEtape 8 :\n")
 
 matchs = sorted({p["match"] for p in passes})
