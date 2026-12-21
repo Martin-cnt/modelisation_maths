@@ -16,6 +16,7 @@ L'analyse détaillée porte sur la finale, côté français.
 
 ```
 pip install numpy matplotlib networkx
+cd Projet
 python projet.py
 ```
 
@@ -32,9 +33,9 @@ python projet.py
 
 **PageRank ressemble au nombre de passes reçues** (corrélation 0.98), mais pas en tête du classement :
 
-![PageRank des joueurs français en finale](resultats/pagerank_finale.png)
+![PageRank des joueurs français en finale](Projet/resultats/pagerank_finale.png)
 
-![PageRank contre nombre de passes reçues](resultats/pagerank_contre_passes.png)
+![PageRank contre nombre de passes reçues](Projet/resultats/pagerank_contre_passes.png)
 
 - Upamecano reçoit le plus de passes (55) mais n'est que 4e en PageRank. Koundé est 1er en PageRank avec 47 passes reçues.
 - Les quatre premiers sont très proches (de 0.0991 à 0.1040) : avec un amortissement de 0.99, c'est Varane qui passe premier.
