@@ -3,9 +3,8 @@
 ## La question
 
 Dans un match de foot, on dit souvent qu'un joueur est « central » parce qu'il touche beaucoup de ballons.
-Ce projet teste l'idée avec PageRank : un joueur est important si des joueurs importants lui passent le ballon
-(c'est l'exercice 3.1 du TP2, « compter les liens ne suffit pas »). Est-ce que le classement PageRank
-diffère vraiment du simple nombre de passes reçues ? Le cas étudié est l'équipe de France.
+Ce projet teste l'idée avec PageRank : un joueur est important si des joueurs importants lui passent le ballon. 
+Est-ce que le classement PageRank diffère vraiment du simple nombre de passes reçues ? Le cas étudié est l'équipe de France.
 
 ## Données
 
